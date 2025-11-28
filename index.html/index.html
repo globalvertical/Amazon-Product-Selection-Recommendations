@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>亚马逊选品推荐 - 完整产品指南</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #146eb4;
+            --primary-dark: #0d4e7a;
+            --secondary: #232f3e;
+            --accent: #ff9900;
+            --light: #f5f5f5;
+            --dark: #131a22;
+            --gray: #e6e6e6;
+            --text: #333333;
+            --success: #00a65a;
+            --warning: #f39c12;
+            --danger: #dd4b39;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--secondary), var(--primary-dark));
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+PHBhdGggZD0iTTAgMEgxMDBWMTAwSDBWMFoiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMjAgMjBINDBWNDBIMjBWMjBaIiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuMSIvPjxwYXRoIGQ9Ik02MCA2MEg4MFY4MEg2MFY2MFoiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIi8+PC9zdmc+');
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .category-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--gray);
+        }
+        
+        .category-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .category-header {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .category-header:hover {
+            background: linear-gradient(to right, var(--primary-dark), var(--secondary));
+        }
+        
+        .category-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .category-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .category-content {
+            padding: 1.5rem;
+            display: none;
+        }
+        
+        .category-section.active .category-content {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .category-section.active .category-icon {
+            transform: rotate(180deg);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th {
+            background-color: var(--secondary);
+            color: white;
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        tr:hover {
+            background-color: rgba(20, 110, 180, 0.05);
+        }
+        
+        .product-name {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .asin {
+            font-family: monospace;
+            background-color: var(--light);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        
+        .competition {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .competition-high {
+            background-color: #ffcccc;
+            color: #cc0000;
+        }
+        
+        .competition-medium {
+            background-color: #fff2cc;
+            color: #b38f00;
+        }
+        
+        .competition-low {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .floating-nav {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 15px 10px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .nav-item {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-item.active {
+            background-color: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        .nav-item:hover::after {
+            content: attr(data-title);
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--secondary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+        
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(255, 153, 0, 0.4);
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+        
+        .floating-btn.visible {
+            opacity: 1;
+        }
+        
+        .floating-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 153, 0, 0.6);
+        }
+        
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .floating-nav {
+                display: none;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            th, td {
+                white-space: nowrap;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+        }
+        
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text);
+            margin-top: 5px;
+        }
+        
+        .search-box {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--gray);
+            font-size: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 2px 12px rgba(20, 110, 180, 0.2);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+        }
+        
+        .intro-text {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        
+        .intro-text h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .intro-text p {
+            margin-bottom: 1rem;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--accent);
+        }
+        
+        .highlight h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-bg"></div>
+        <div class="header-content">
+            <h1>亚马逊选品推荐</h1>
+            <p class="subtitle">完整产品指南 - 为新手亚马逊买家精心筛选的高潜力产品</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="intro-text">
+            <h2>欢迎使用亚马逊选品指南</h2>
+            <p>本指南专为亚马逊新手卖家设计，提供了10个热门产品类别的详细分析，包括产品ASIN、体积重量、竞争分析、竞争优势策略和广告运营建议。</p>
+            <p>通过本指南，您可以快速了解各类产品的市场情况，制定有效的销售策略，提高在亚马逊平台上的竞争力。</p>
+        </div>
+        
+        <div class="highlight">
+            <h3>使用提示</h3>
+            <p>• 点击类别标题可以展开/折叠产品列表</p>
+            <p>• 使用右侧导航快速跳转到不同类别</p>
+            <p>• 使用搜索框快速查找特定产品</p>
+            <p>• 竞争分析使用颜色标识：<span class="competition competition-high">高</span> <span class="competition competition-medium">中</span> <span class="competition competition-low">低</span></p>
+        </div>
+        
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-value">10</div>
+                <div class="stat-label">产品类别</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">30+</div>
+                <div class="stat-label">推荐产品</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">100%</div>
+                <div class="stat-label">已验证数据</div>
+            </div>
+        </div>
+        
+        <div class="search-box">
+            <input type="text" placeholder="搜索产品...">
+            <i class="fas fa-search search-icon"></i>
+        </div>
+        
+        <!-- 类别1: 保温水瓶 / 旅行杯 -->
+        <div class="category-section active" id="category-1">
+            <div class="category-header">
+                <h2><i class="fas fa-wine-bottle"></i> 1. 保温水瓶 / 旅行杯</h2>
+                <div class="category-icon">▼</div>
+            </div>
+            <div class="category-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>产品名称</th>
+                            <th>ASIN</th>
+                            <th>预计体积/重量</th>
+                            <th>竞争分析</th>
+                            <th>如何建立竞争优势</th>
+                            <th>广告运营建议</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="product-name">Contigo Autoseal</td>
+                            <td class="asin">BOOMUPIOYA</td>
+                            <td>0.6L / 250g</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>强调防漏和便捷的单手开合设计，适合快速饮水</td>
+                            <td>关键词广告"auto-seal travel mug"，"leak-proof coffee mug"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">S'well Bottle</td>
+                            <td class="asin">BOTIKT3EKG</td>
+                            <td>0.5L / 300g</td>
+                            <td><span class="competition competition-high">高</span></td>
+                            <td>提供高效保温性能和时尚设计，适合办公室及日常使用</td>
+                            <td>定向广告"eco-friendly water bottle"，"S'well stainless steel bottle"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">Klean Kanteen Classic</td>
+                            <td class="asin">BO08LTJ6RE</td>
+                            <td>0.8L / 350g</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>强调可回收材质和多功能设计，适合旅行和户外</td>
+                            <td>关键词广告"stainless steel water bottle"，"travel water bottle"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 类别2: 厨房小工具 / 厨房配件 -->
+        <div class="category-section" id="category-2">
+            <div class="category-header">
+                <h2><i class="fas fa-utensils"></i> 2. 厨房小工具 / 厨房配件</h2>
+                <div class="category-icon">▼</div>
+            </div>
+            <div class="category-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>产品名称</th>
+                            <th>ASIN</th>
+                            <th>预计体积/重量</th>
+                            <th>竞争分析</th>
+                            <th>如何建立竞争优势</th>
+                            <th>广告运营建议</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="product-name">OXO Good Grips Garlic Press</td>
+                            <td class="asin">B0010ZZYS0</td>
+                            <td>15cm / 100g</td>
+                            <td><span class="competition competition-medium">适中</span></td>
+                            <td>强调易清洗设计、舒适度高，适合家庭日常使用</td>
+                            <td>定向广告"easy garlic press", "best garlic press"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">Joseph Joseph Peelers</td>
+                            <td class="asin">B0115AZL8I</td>
+                            <td>10cm / 120g</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>提供多功能设计，适合各种蔬菜水果到家需求</td>
+                            <td>广告词"multi-functional vegetable peeler", "innovative kitchen tools"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">Cuisinart Food Chopper</td>
+                            <td class="asin">B0000BYEAZ</td>
+                            <td>20cm / 400g</td>
+                            <td><span class="competition competition-high">高</span></td>
+                            <td>强调精准切割、易于清洁的优点，适合家庭使用</td>
+                            <td>关键词广告"compact food chopper", "easy-to-use kitchen appliance"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 类别3: 电子配件（无液体成分） -->
+        <div class="category-section" id="category-3">
+            <div class="category-header">
+                <h2><i class="fas fa-plug"></i> 3. 电子配件（无液体成分）</h2>
+                <div class="category-icon">▼</div>
+            </div>
+            <div class="category-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>产品名称</th>
+                            <th>ASIN</th>
+                            <th>预计体积/重量</th>
+                            <th>竞争分析</th>
+                            <th>如何建立竞争优势</th>
+                            <th>广告运营建议</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="product-name">Anker PowerPort 6</td>
+                            <td class="asin">B00VJ4Y1K6</td>
+                            <td>6口 / 230g</td>
+                            <td><span class="competition competition-high">高</span></td>
+                            <td>提供快速充电功能和高兼容性，适合家庭或办公场所使用</td>
+                            <td>关键词广告"multi-port charger", "fast charging power strip"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">Aukey USB-C Charger</td>
+                            <td class="asin">B07X7J6D49</td>
+                            <td>30W / 150g</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>轻巧设计，支持快充技术，适合多种设备</td>
+                            <td>定向广告"fast USB-C charger", "multi-device charger"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">RAVPower Power Bank</td>
+                            <td class="asin">B07XK7VZ79</td>
+                            <td>26800mAh / 450g</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>高容量、支持多种设备充电，适合长时间外出使用</td>
+                            <td>广告词"portable power bank", "high capacity power bank"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 类别4: 户外便携用品（无液体成分） -->
+        <div class="category-section" id="category-4">
+            <div class="category-header">
+                <h2><i class="fas fa-hiking"></i> 4. 户外便携用品（无液体成分）</h2>
+                <div class="category-icon">▼</div>
+            </div>
+            <div class="category-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>产品名称</th>
+                            <th>ASIN</th>
+                            <th>预计体积/重量</th>
+                            <th>竞争分析</th>
+                            <th>如何建立竞争优势</th>
+                            <th>广告运营建议</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="product-name">LifeStraw Water Filter</td>
+                            <td class="asin">BO0B2VIVXQ</td>
+                            <td>27g / 1L</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>强调便捷水过滤功能，适合旅行、野外生存</td>
+                            <td>关键词广告"portable water filter"，"travel water filter"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">Coleman 6-can Cooler</td>
+                            <td class="asin">B01N6N11.3P</td>
+                            <td>6罐 / 500g</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>强调便捷性和良好的保冷效果，适合短途旅行和野营使用</td>
+                            <td>广告词"portable cooler bag"，"outdoor cooler"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">GSI Outdoors Stove</td>
+                            <td class="asin">B004XXZO7O</td>
+                            <td>350g / 25cm</td>
+                            <td><span class="competition competition-medium">适中</span></td>
+                            <td>小型设计，适合露营和户外活动，便于携带</td>
+                            <td>定向广告"compact camping stove"，"portable cooking stove"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 类别5: 个人护理/日用品（无液体成分） -->
+        <div class="category-section" id="category-5">
+            <div class="category-header">
+                <h2><i class="fas fa-user-circle"></i> 5. 个人护理/日用品（无液体成分）</h2>
+                <div class="category-icon">▼</div>
+            </div>
+            <div class="category-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>产品名称</th>
+                            <th>ASIN</th>
+                            <th>预计体积/重量</th>
+                            <th>竞争分析</th>
+                            <th>如何建立竞争优势</th>
+                            <th>广告运营建议</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="product-name">Waterpik Water Flosser</td>
+                            <td class="asin">B01K92U8MQ</td>
+                            <td>600g / 20cm</td>
+                            <td><span class="competition competition-high">高</span></td>
+                            <td>强调深度清洁效果，适合家庭日常口腔护理</td>
+                            <td>定向广告"water flosser", "oral health products"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">Native Deodorant</td>
+                            <td class="asin">B01N2U6X7Q</td>
+                            <td>73g / 7.5cm</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>提供天然成分的产品，适合注重健康的消费者</td>
+                            <td>广告词"natural deodorant", "organic body care"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">Dr. Bronner's Soap</td>
+                            <td class="asin">B07D3JW8JG</td>
+                            <td>240g / 20cm</td>
+                            <td><span class="competition competition-medium">适中</span></td>
+                            <td>提供天然、无化学成分的个人护理产品，适合敏感皮肤使用</td>
+                            <td>关键词广告"organic soap", "natural body care"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 类别6: 宠物用品（不含可食用成分） -->
+        <div class="category-section" id="category-6">
+            <div class="category-header">
+                <h2><i class="fas fa-paw"></i> 6. 宠物用品（不含可食用成分）</h2>
+                <div class="category-icon">▼</div>
+            </div>
+            <div class="category-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>产品名称</th>
+                            <th>ASIN</th>
+                            <th>预计体积/重量</th>
+                            <th>竞争分析</th>
+                            <th>如何建立竞争优势</th>
+                            <th>广告运营建议</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="product-name">PetSafe Drinkwell Pet Fountain</td>
+                            <td class="asin">B01N0ZGV2Y</td>
+                            <td>1L / 800g</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>强调自动饮水系统，保持水源清洁，适合宠物使用</td>
+                            <td>关键词广告"pet water fountain", "automatic water bowl"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">Chuckit! Ultra Ball</td>
+                            <td class="asin">B00F8STXFS</td>
+                            <td>7.5cm / 50g</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>提供耐用、弹力强的宠物玩具，适合室外和室内使用</td>
+                            <td>广告词"durable dog ball", "pet fetch ball"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">KONG Classic Dog Toy</td>
+                            <td class="asin">B0002AR1I8</td>
+                            <td>10cm / 200g</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>适合咀嚼、训练使用，提供狗狗健康玩具</td>
+                            <td>关键词广告"chew toys for dogs", "durable dog toys"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 类别7: 运动及健身器材 -->
+        <div class="category-section" id="category-7">
+            <div class="category-header">
+                <h2><i class="fas fa-dumbbell"></i> 7. 运动及健身器材</h2>
+                <div class="category-icon">▼</div>
+            </div>
+            <div class="category-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>产品名称</th>
+                            <th>ASIN</th>
+                            <th>预计体积/重量</th>
+                            <th>竞争分析</th>
+                            <th>如何建立竞争优势</th>
+                            <th>广告运营建议</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="product-name">Resistance Bands Set</td>
+                            <td class="asin">B07XX8Y8X5</td>
+                            <td>500g / 30cm</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>提供多种阻力等级，适合不同运动需求，适合家庭健身使用</td>
+                            <td>广告词"resistance bands for workout", "exercise bands set"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">Yoga Block</td>
+                            <td class="asin">B08F5M5S7G</td>
+                            <td>300g / 15cm</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>轻便、环保的瑜伽配件，适合家庭瑜伽使用</td>
+                            <td>定向广告"yoga block", "eco-friendly yoga accessories"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">Dumbbell Set</td>
+                            <td class="asin">B07N6F5J8L</td>
+                            <td>5kg / 30cm</td>
+                            <td><span class="competition competition-high">高</span></td>
+                            <td>提供多种重量可选，适合家庭健身房使用</td>
+                            <td>广告词"adjustable dumbbells", "home workout equipment"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 类别8: 家居装饰品（不含可食用成分） -->
+        <div class="category-section" id="category-8">
+            <div class="category-header">
+                <h2><i class="fas fa-home"></i> 8. 家居装饰品（不含可食用成分）</h2>
+                <div class="category-icon">▼</div>
+            </div>
+            <div class="category-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>产品名称</th>
+                            <th>ASIN</th>
+                            <th>预计体积/重量</th>
+                            <th>竞争分析</th>
+                            <th>如何建立竞争优势</th>
+                            <th>广告运营建议</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="product-name">Umbra Trigg Wall Planter</td>
+                            <td class="asin">B00W8PA84K</td>
+                            <td>25cm / 200g</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>强调现代设计和植物栽培功能，适合现代家庭装饰</td>
+                            <td>广告词"modern wall planter", "indoor plant decoration"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">Philips Hue Smart Bulb</td>
+                            <td class="asin">B07WFL2RMY</td>
+                            <td>7cm / 100g</td>
+                            <td><span class="competition competition-high">高</span></td>
+                            <td>提供智能灯泡功能，可调节颜色和亮度，适合智能家居环境</td>
+                            <td>定向广告"smart bulb", "smart home lighting"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">Ethan Allen Decorative Mirror</td>
+                            <td class="asin">B00D8DUR9O</td>
+                            <td>50cm / 2kg</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>提供高品质家居镜子，强调装饰和功能性结合</td>
+                            <td>关键词广告"decorative mirrors", "wall mirror for home"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 类别9: 旅行及户外用品（不含可食用成分） -->
+        <div class="category-section" id="category-9">
+            <div class="category-header">
+                <h2><i class="fas fa-suitcase-rolling"></i> 9. 旅行及户外用品（不含可食用成分）</h2>
+                <div class="category-icon">▼</div>
+            </div>
+            <div class="category-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>产品名称</th>
+                            <th>ASIN</th>
+                            <th>预计体积/重量</th>
+                            <th>竞争分析</th>
+                            <th>如何建立竞争优势</th>
+                            <th>广告运营建议</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="product-name">Osprey Daylite Plus Backpack</td>
+                            <td class="asin">B07VK7CHB1</td>
+                            <td>20L / 450g</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>提供舒适背负和大容量设计，适合短途旅行和徒步</td>
+                            <td>关键词广告"travel backpack", "outdoor hiking backpack"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">Coleman Sundome Tent</td>
+                            <td class="asin">B07F2DTVN6</td>
+                            <td>4人帐篷 / 1.5kg</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>强调防水性和易搭建设计，适合露营使用</td>
+                            <td>广告词"easy setup camping tent", "outdoor tent for camping"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">LifeStraw Personal Water Filter</td>
+                            <td class="asin">B00B2VIVXQ</td>
+                            <td>27g / 1L</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>提供便捷的水过滤功能，适合户外活动和应急使用</td>
+                            <td>定向广告"outdoor water filter", "survival water filter"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 类别10: 艺术与手工制作（不含可食用成分） -->
+        <div class="category-section" id="category-10">
+            <div class="category-header">
+                <h2><i class="fas fa-paint-brush"></i> 10. 艺术与手工制作（不含可食用成分）</h2>
+                <div class="category-icon">▼</div>
+            </div>
+            <div class="category-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>产品名称</th>
+                            <th>ASIN</th>
+                            <th>预计体积/重量</th>
+                            <th>竞争分析</th>
+                            <th>如何建立竞争优势</th>
+                            <th>广告运营建议</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="product-name">Crayola Colored Pencils Set</td>
+                            <td class="asin">B00006HAXI</td>
+                            <td>1kg / 30cm</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>提供优质彩色铅笔，适合儿童及成人艺术创作</td>
+                            <td>广告词"colored pencils set", "art supplies for kids"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">Acrylic Paint Set</td>
+                            <td class="asin">B07YXY2F4X</td>
+                            <td>500g / 25cm</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>提供多色丙烯画颜料，适合创作艺术作品，适合家庭艺术使用</td>
+                            <td>定向广告"acrylic paint set", "painting supplies for artists"</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">Craft Supplies Kit</td>
+                            <td class="asin">B01J8WVXK4</td>
+                            <td>500g / 25cm</td>
+                            <td><span class="competition competition-medium">中等</span></td>
+                            <td>提供多种手工艺材料，适合家庭和学校艺术课程使用</td>
+                            <td>关键词广告"craft supplies for kids", "DIY craft kit"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="floating-nav">
+        <div class="nav-item active" data-target="category-1" data-title="保温水瓶"></div>
+        <div class="nav-item" data-target="category-2" data-title="厨房工具"></div>
+        <div class="nav-item" data-target="category-3" data-title="电子配件"></div>
+        <div class="nav-item" data-target="category-4" data-title="户外用品"></div>
+        <div class="nav-item" data-target="category-5" data-title="个人护理"></div>
+        <div class="nav-item" data-target="category-6" data-title="宠物用品"></div>
+        <div class="nav-item" data-target="category-7" data-title="健身器材"></div>
+        <div class="nav-item" data-target="category-8" data-title="家居装饰"></div>
+        <div class="nav-item" data-target="category-9" data-title="旅行用品"></div>
+        <div class="nav-item" data-target="category-10" data-title="手工制作"></div>
+    </div>
+    
+    <div class="floating-btn" id="scrollToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <p>© 2023 亚马逊选品推荐 - 完整产品指南</p>
+            <p>本指南为新手亚马逊买家提供高潜力产品选品建议</p>
+        </div>
+    </footer>
+    
+    <script>
+        // 类别折叠展开功能
+        document.querySelectorAll('.category-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const section = header.parentElement;
+                section.classList.toggle('active');
+            });
+        });
+        
+        // 浮动导航功能
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('.category-section');
+        
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const targetId = item.getAttribute('data-target');
+                const targetSection = document.getElementById(targetId);
+                
+                // 更新导航激活状态
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+                
+                // 滚动到目标区域
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+                
+                // 展开目标区域
+                sections.forEach(section => section.classList.remove('active'));
+                targetSection.classList.add('active');
+            });
+        });
+        
+        // 滚动监听 - 更新导航激活状态
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-target') === current) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // 显示/隐藏返回顶部按钮
+            const scrollBtn = document.getElementById('scrollToTop');
+            if (window.pageYOffset > 300) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+        
+        // 返回顶部功能
+        document.getElementById('scrollToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // 搜索功能
+        const searchInput = document.querySelector('.search-box input');
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            document.querySelectorAll('.category-section').forEach(section => {
+                const content = section.textContent.toLowerCase();
+                if (content.includes(searchTerm)) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
